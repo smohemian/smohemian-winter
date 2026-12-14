@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>小屋连接检查</title>
+<style>body{background:#19120f;color:#ffe4be;font:16px/1.8 system-ui;max-width:30rem;margin:12vh auto;padding:20px}a{color:inherit}h1{font:italic 30px Georgia}</style>
+<h1>merry Christmas · smohemian</h1>
+<p>✓ 已打开测试页</p><p id="home">正在检查入口…</p><p id="room">正在检查小屋背景…</p><a href="./index.html">进入轻量版小屋 →</a>
+<script>
+async function check(id,name,label){
+ const p=document.getElementById(id),t=Date.now()
+ const slow=setTimeout(()=>p.textContent=label+'已等待 12 秒，仍在加载',12000)
+ try{const r=await fetch(name,{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status)
+ const bytes=await r.arrayBuffer()
+ p.textContent='✓ '+label+'已收到 '+Math.round(bytes.byteLength/1000)+' KB，用时 '+((Date.now()-t)/1000).toFixed(1)+' 秒'
+ }catch(e){p.textContent=label+'未能载入 · '+e.message}finally{clearTimeout(slow)}
+}
+check('home','./index.html','网页');check('room','./assets/room.webp','背景图')
+</script></html>
